@@ -17,10 +17,19 @@ def save_expenses(expenses):
 def add_expense(expenses):
     print("\n--- Add Expense ---")
     category = input("Category (e.g., Food, Rent, Travel): ").strip()
-    amount = float(input("Amount (e.g., 12.50): ").strip())
+
+    while True:
+        amt_str = input("Amount (e.g., 12.50): ").strip()
+        try:
+            amount = float(amt_str)
+            break
+        except ValueError:
+            print("Please enter a valid number for amount.")
+
     date = input("Date (YYYY-MM-DD) or leave blank for today: ").strip()
     if not date:
         date = datetime.today().strftime("%Y-%m-%d")
+
     entry = {"date": date, "category": category, "amount": amount}
     expenses.append(entry)
     save_expenses(expenses)
